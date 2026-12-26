@@ -1,0 +1,285 @@
+<!doctype html><html lang="ne"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>मेरो ज्योतिष पात्रो</title>
+<meta name="claude:search" content="जगन्नाथ, नेपाली ज्योतिष पात्रो: २०८३ सालको क्यालेन्डर, दैनिक पञ्चाङ्ग, जन्म राशि र नक्षत्र, नामबाट राशि। A Nepali patro and astrology app.">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Sans+Devanagari&family=Tiro+Devanagari+Hindi&family=Kalam&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#1b1f4a;--mut:#62668a;--red:#c0182b;--gold:#f0b323;--line:#d9dbea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12142b;--card:#1c1f3d;--ink:#eef0ff;--mut:#a5a9cc;--red:#ff6b76;--line:#33375e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12142b;--card:#1c1f3d;--ink:#eef0ff;--mut:#a5a9cc;--red:#ff6b76;--line:#33375e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Mukta,sans-serif;font-size:17px}
+main{max-width:520px;margin:auto;padding:12px}
+header{background:var(--head,#8f1022);color:#fff;border-radius:4px 4px 28px 28px;padding:14px 18px;border-bottom:5px solid var(--gold)}
+header b{font-size:40px;font-weight:800;display:block;line-height:1.3}
+nav{display:flex;gap:4px;margin:12px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+nav button{flex:1}nav button.on{background:var(--ink);color:var(--bg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 16px;margin:8px 0}dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{font-weight:600}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.g button{padding:4px 0;line-height:1.2}.g small{display:block;font-size:10px;color:var(--mut)}
+.g .h{color:var(--red);font-weight:800}.g .t{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 25%,var(--card))}
+.r{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}.r input{flex:1}
+p.m{color:var(--mut);font-size:14px}h2{margin:14px 0 4px;font-size:22px}
+#nv{display:grid;grid-template-columns:1fr 1fr;gap:10px}#nv[hidden]{display:none}
+#nv button{padding:14px 8px;font-weight:800;border-bottom:4px solid var(--gold)}#nv span{display:block;font-size:30px}
+#bk{margin:10px 0}select{font:inherit;width:100%;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+label{flex:1;font-size:14px;min-width:0}#hd,#hs{display:none}
+#nt{background:var(--card);border-left:4px solid var(--gold);padding:8px 10px}.s label{display:block;margin:8px 0}.s select,.s input:not([type=checkbox]){width:100%}
+</style></head><body><main>
+<header><span>जगन्नाथ · सूर्य सिद्धान्तमा आधारित</span><b id="hd"></b><span id="hs"></span></header>
+<button id="bk" hidden>‹ गृहपृष्ठ</button><nav id="nv"></nav><div id="v"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.0/dist/nepali-date-converter.umd.js"></script>
+<script>
+const SK='jagannath-settings';let CFG={th:'sys',co:'',lg:'ne',fs:17,ff:'Mukta',cal:'bs',h12:0,lat:27.71,lon:85.32,pl:0,on:0,np:1,nf:1,ns:0,pf:{},pin:''};try{Object.assign(CFG,JSON.parse(localStorage.getItem(SK)))}catch(e){}
+const $=i=>document.getElementById(i),ne=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const MN='वैशाख जेठ असार साउन भदौ असोज कात्तिक मंसिर पुस माघ फागुन चैत'.split(' '),LEN=[31,31,32,31,31,31,30,29,30,29,30,30];
+const WD='आइतबार सोमबार मंगलबार बुधबार बिहीबार शुक्रबार शनिबार'.split(' ');
+const START=Date.UTC(2026,3,14),DAY=864e5;
+const HOL={'1-1':'नयाँ वर्ष','1-18':'बुद्ध जयन्ती, मजदुर दिवस','2-15':'गणतन्त्र दिवस','5-12':'जनै पूर्णिमा','5-29':'हरितालिका तीज','6-3':'संविधान दिवस','6-25':'घटस्थापना','6-31':'फूलपाती','7-1':'महाअष्टमी','7-2':'महानवमी','7-3':'विजया दशमी','7-22':'लक्ष्मी पूजा','7-24':'भाइटीका','7-29':'छठ','9-9':'उधौली, योमरी पुन्ही','9-10':'क्रिसमस','9-15':'तमु ल्होसार','9-27':'पृथ्वी जयन्ती','10-1':'माघे संक्रान्ति','10-24':'सोनाम ल्होसार','11-22':'महाशिवरात्रि','11-24':'नारी दिवस','11-25':'ग्याल्पो ल्होसार','12-7':'फागु पूर्णिमा'};
+const RS='मेष वृष मिथुन कर्कट सिंह कन्या तुला वृश्चिक धनु मकर कुम्भ मीन'.split(' ');
+const TR=['साहसी, अग्रसर','धैर्यवान, स्थिर','जिज्ञासु, वाक्पटु','भावुक, परिवारप्रेमी','आत्मविश्वासी, नेतृत्वशील','मेहनती, सूक्ष्म','सन्तुलित, मिलनसार','दृढ, गम्भीर','आशावादी, ज्ञानप्रेमी','अनुशासित, व्यावहारिक','स्वतन्त्र विचारक, सहयोगी','दयालु, कल्पनाशील'];
+const NK='अश्विनी भरणी कृत्तिका रोहिणी मृगशिरा आर्द्रा पुनर्वसु पुष्य अश्लेषा मघा पूर्वाफाल्गुनी उत्तराफाल्गुनी हस्त चित्रा स्वाती विशाखा अनुराधा ज्येष्ठा मूल पूर्वाषाढा उत्तराषाढा श्रवण धनिष्ठा शतभिषा पूर्वाभाद्रपद उत्तराभाद्रपद रेवती'.split(' ');
+const TI='प्रतिपदा द्वितीया तृतीया चतुर्थी पञ्चमी षष्ठी सप्तमी अष्टमी नवमी दशमी एकादशी द्वादशी त्रयोदशी चतुर्दशी'.split(' ');
+const YG='विष्कम्भ प्रीति आयुष्मान् सौभाग्य शोभन अतिगण्ड सुकर्मा धृति शूल गण्ड वृद्धि ध्रुव व्याघात हर्षण वज्र सिद्धि व्यतीपात वरीयान् परिघ शिव सिद्ध साध्य शुभ शुक्ल ब्रह्म इन्द्र वैधृति'.split(' ');
+const KR='बव बालव कौलव तैतिल गर वणिज विष्टि'.split(' ');
+const mod=x=>(x%360+360)%360,sin=x=>Math.sin(x*Math.PI/180);
+const MY=1577917828,kd=ms=>ms/DAY+2440587.5+75.77/360-588465.5,mean=(ms,rev)=>mod((rev*kd(ms)/MY%1)*360);
+const asn=x=>Math.asin(x)*180/Math.PI,circ=([e,o],a)=>(e-(e-o)*Math.abs(sin(a)))/360;
+const manda=(x,apo,c)=>asn(circ(c,apo-x)*sin(apo-x));
+function sky(ms){const S=mean(ms,4320000),M=mean(ms,57753336),s=mod(S+manda(S,77.28,[14,13.667])),m=mod(M+manda(M,mod(90+mean(ms,488203)),[32,31.667]));return{s,m,diff:mod(m-s)}}
+const npt=(y,m,d,h=6,mi=30)=>Date.UTC(y,m,d,h,mi)-345*6e4;
+function panch(u){const x=new Date(u),p=sky(npt(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate())),t=Math.floor(p.diff/12),k=Math.floor(p.diff/6);
+return{tithi:(t<15?'शुक्ल ':'कृष्ण ')+(t==14?'पूर्णिमा':t==29?'औंसी':TI[t%15]),nak:NK[Math.floor(p.m/(40/3))],yog:YG[Math.floor(mod(p.m+p.s)/(40/3))],kar:k==0?'किंस्तुघ्न':k>56?['शकुनि','चतुष्पद','नाग'][k-57]:KR[(k-1)%7],moon:RS[Math.floor(p.m/30)],sun:RS[Math.floor(p.s/30)]}}
+function bs(u){let n=Math.round((u-START)/DAY);if(n<0||n>364)return null;let m=0;while(n>=LEN[m])n-=LEN[m++];return{m,d:n+1}}
+const toAD=(m,d)=>START+(LEN.slice(0,m).reduce((a,b)=>a+b,0)+d-1)*DAY;
+const ad=u=>new Date(u).toLocaleDateString('ne-NP',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});
+const nowN=new Date(Date.now()+345*6e4),today=Date.UTC(nowN.getUTCFullYear(),nowN.getUTCMonth(),nowN.getUTCDate());
+const dl=a=>'<dl>'+a.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>';
+const label=u=>{if(CFG.cal=='ad')return ad(u);const b=bs(u);return b?`${ne(b.d)} ${MN[b.m]} २०८३`:ad(u)};
+function detail(u){const p=panch(u),b=bs(u),h=b&&HOL[(b.m+1)+'-'+b.d];return `<h2>${label(u)}, ${WD[new Date(u).getUTCDay()]}</h2>`+dl([['ई.सं.',ad(u)],...(h?[['पर्व',h]]:[]),['तिथि',p.tithi],['नक्षत्र',p.nak],['योग',p.yog],['करण',p.kar],['चन्द्र राशि',p.moon],['सूर्य राशि',p.sun]])}
+let mon=(bs(today)||{m:0}).m,sel=today;
+const views={
+'आज'(){$('v').innerHTML=detail(today)+'<p class="m">पञ्चाङ्ग बिहान ६:३० (काठमाडौं) को अनुमानित गणना हो। साइत वा व्रतका लागि आधिकारिक पात्रो वा पण्डितसँग पुष्टि गर्नुहोस्।</p>'},
+'पात्रो'(){const first=new Date(toAD(mon,1)).getUTCDay();let h=`<div class="r"><button id="pr" aria-label="अघिल्लो महिना">‹</button><h2>${MN[mon]} २०८३</h2><button id="nx" aria-label="अर्को महिना">›</button></div><div class="g">`+'आ सो मं बु बि शु श'.split(' ').map(w=>`<span>${w}</span>`).join('')+'<span></span>'.repeat(first);
+for(let d=1;d<=LEN[mon];d++){const u=toAD(mon,d),x=new Date(u);h+=`<button data-u="${u}" class="${x.getUTCDay()==6||HOL[(mon+1)+'-'+d]?'h':''} ${u==today?'t':''}">${ne(d)}<small>${x.getUTCDate()}</small></button>`}
+$('v').innerHTML=h+'</div><div id="dt">'+detail(bs(sel)&&bs(sel).m==mon?sel:toAD(mon,1))+'</div>';
+$('pr').onclick=()=>{mon=(mon+11)%12;views['पात्रो']()};$('nx').onclick=()=>{mon=(mon+1)%12;views['पात्रो']()};
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel=+b.dataset.u;$('dt').innerHTML=detail(sel)})},
+'जन्म राशि'(){$('v').innerHTML='<h2>जन्म राशि र नक्षत्र</h2><p>जन्म मिति (ई.सं.) र नेपाली समय हाल्नुहोस्।</p><div class="r"><input type="date" id="bd" aria-label="जन्म मिति"><input type="time" id="bt" aria-label="जन्म समय"></div><button id="go">राशि हेर्नुहोस्</button><div id="o" aria-live="polite"></div>';
+$('go').onclick=()=>{if(!$('bd').value||!$('bt').value){$('o').textContent='मिति र समय दुवै भर्नुहोस्।';return}
+const[y,m,d]=$('bd').value.split('-').map(Number),[h,i]=$('bt').value.split(':').map(Number);
+const u=y<1986?Date.UTC(y,m-1,d,h,i)-330*6e4:npt(y,m-1,d,h,i),p=sky(u),n=p.m/(40/3),r=Math.floor(p.m/30);
+$('o').innerHTML=dl([['चन्द्र राशि',RS[r]],['नक्षत्र',NK[Math.floor(n)]],['पाउ',ne(Math.floor(n%1*4)+1)],['सूर्य राशि',RS[Math.floor(p.s/30)]],['स्वभाव',TR[r]]])+'<p class="m">राशि वा नक्षत्र बदलिने समय नजिकको जन्म भए ज्योतिषीबाट पुष्टि गराउनुहोस्।</p>'}},
+'नाम राशि'(){$('v').innerHTML='<h2>नामबाट राशि</h2><input id="nm" placeholder="नाम नेपालीमा लेख्नुहोस्" aria-label="नाम" style="width:100%"><div id="o" aria-live="polite"></div>';
+const A=['चु चे चो ला ली लू ले लो अ आ','ई ऊ ए ओ वा वी वू वे वो','का की कू घ ङ छ के को हा','ही हू हे हो डा डी डू डे डो','मा मी मू मे मो टा टी टू टे','टो पा पी पू ष ण ठ पे पो','रा री रू रे रो ता ती तू ते','तो ना नी नू ने नो या यी यू','ये यो भा भी भू धा फा ढा भे','भो जा जी खी खू खे खो गा गी','गू गे गो सा सी सू से सो दा','दी दू थ झ ञ दे दो चा ची'].map(s=>s.split(' '));
+$('nm').oninput=e=>{const t=e.target.value.trim().replace(/ि/g,'ी').replace(/ु/g,'ू').replace(/^इ/,'ई').replace(/^उ/,'ऊ').replace(/^ब/,'व').replace(/^श/,'स');
+const c=t[0]||'',v=/[ा-ौ]/.test(t[1]||'')?t[1]:'',f=k=>A.findIndex(a=>a.includes(k));let r=f(c+v);if(r<0)r=f(c);if(r<0)r=f(c+'ा');
+$('o').innerHTML=!t?'':r<0?'<p>पहिलो अक्षर देवनागरीमा लेख्नुहोस्, जस्तै: सीता।</p>':dl([['राशि',RS[r]],['स्वभाव',TR[r]],['राशिका अक्षर',A[r].join(' ')]])}}};
+const card=(t,a)=>'<h2>'+t+'</h2>'+dl(a);
+const opts=a=>a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+const rashiPage=(t,fn)=>{$('v').innerHTML=`<h2>${t}</h2><select id="rs" aria-label="राशि">${opts(RS)}</select><div id="o"></div>`;$('rs').onchange=()=>$('o').innerHTML=fn(+$('rs').value);$('rs').onchange()};
+views['गुण मिलान']=()=>{const P=[];for(let i=0;i<108;i++)P.push(NK[Math.floor(i/4)]+' पाउ '+ne(i%4+1)+' ('+RS[Math.floor(i/9)]+')');
+$('v').innerHTML='<h2>विवाह गुण मिलान</h2><p>केटाको नक्षत्र</p><select id="b">'+opts(P)+'</select><p>केटीको नक्षत्र</p><select id="g">'+opts(P)+'</select><div id="o"></div><p class="m">नक्षत्र थाहा नभए “जन्म राशि” बाट निकाल्नुहोस्। यो सामान्य अष्टकूट गणना हो; मंगल दोष र दोष परिहार यसमा हेरिँदैन।</p>';
+const Y=[0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1],
+YM='42232221013321 24332222312320 23421213312031 33242111122202 22124212210211 22212402213321 22111042222212 12312224303221 03312223412221 11121120141121 32220323214221 33022322212432 22301212222342 10121121111224'.split(' '),
+GA=[0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0],GM=[[6,6,1],[5,6,0],[1,0,6]],
+L=[2,5,3,1,0,3,5,2,4,6,6,4],F='2221200 2212111 2220211 2012121 2220201 0012122 0002122'.split(' '),
+VM=[[2,1,1,.5,1],[1,2,.5,0,1],[1,.5,2,1,1],[0,0,0,2,0],[1,1,1,0,2]],
+vs=i=>{const r=Math.floor(i/9),h=i%9>=5;return r==8?(h?0:1):r==9?(h?2:0):[0,0,1,2,3,1,1,4,0,0,1,2][r]},
+V=[3,2,1,4,3,2,1,4,3,2,1,4];
+const calc=()=>{const i=+$('b').value,j=+$('g').value,bn=Math.floor(i/4),gn=Math.floor(j/4),br=Math.floor(i/9),gr=Math.floor(j/9),
+tr=(a,b)=>[3,5,7].includes(((b-a+27)%27+1)%9)?0:1.5,x=+F[L[br]][L[gr]],y=+F[L[gr]][L[br]],
+mt={'22':5,'21':4,'11':3,'20':1,'10':.5,'00':0}[''+Math.max(x,y)+Math.min(x,y)],nd=n=>[0,1,2,2,1,0][n%6],
+r=[['वर्ण',V[br]>=V[gr]?1:0,1],['वश्य',VM[vs(i)][vs(j)],2],['तारा',tr(gn,bn)+tr(bn,gn),3],['योनि',+YM[Y[bn]][Y[gn]],4],['ग्रह मैत्री',mt,5],['गण',GM[GA[bn]][GA[gn]],6],['भकूट',[2,5,6,8,9,12].includes((br-gr+12)%12+1)?0:7,7],['नाडी',nd(bn)==nd(gn)?0:8,8]],t=r.reduce((a,c)=>a+c[1],0);
+$('o').innerHTML=card('जम्मा गुण: '+ne(t)+' / ३६',r.map(c=>[c[0],ne(c[1])+' / '+ne(c[2])]))+'<p><b>'+(t<18?'१८ भन्दा कम: परम्परा अनुसार मिलान कमजोर मानिन्छ।':t<25?'मध्यम मिलान।':'राम्रो मिलान।')+'</b></p>'};
+$('b').onchange=$('g').onchange=calc;calc()};
+views['विवाह साइत']=()=>{$('v').innerHTML=card('२०८३ का विवाह साइत',[['वैशाख','७, ८, २२, २३, २४, २५, ३०, ३१'],['असार','९, १३, १४, १५, १७, १८, २३'],['मंसिर','९, १०, १६, १७, १९, २४, २५, २६'],['माघ','४, १२, १५, १९, २०, २७'],['फागुन','३, ४, ११, १२, १५, १६, १७, १८, २०, २५, २६, ३०']])+'<p class="m">स्रोत: Merokalam (Ashesh.com.np को सूची)। लगन समय पण्डितसँग पुष्टि गर्नुहोस्।</p>'};
+views['राहु काल']=()=>{const w=new Date(today).getUTCDay(),sl=n=>{const f=m=>ne(Math.floor(m/60))+':'+ne(String(m%60).padStart(2,'0'));return f(360+(n-1)*90)+' – '+f(360+n*90)};
+$('v').innerHTML=card('आज, '+WD[w],[['राहु काल',sl([8,2,7,5,6,4,3][w])],['यमगण्ड',sl([5,4,3,2,1,7,6][w])],['गुलिक काल',sl([7,6,5,4,3,2,1][w])]])+'<p class="m">२४ घण्टे समय। सूर्योदय ६:०० र सूर्यास्त १८:०० मानेर गरिएको अनुमान।</p>'};
+views['वास्तु']=()=>{$('v').innerHTML=card('घरको वास्तु',[['ईशान (उत्तर-पूर्व)','पूजा कोठा, पानी'],['पूर्व','मूल ढोका, झ्याल'],['आग्नेय (दक्षिण-पूर्व)','भान्सा'],['दक्षिण','सुत्ने कोठा, भारी सामान'],['नैऋत्य (दक्षिण-पश्चिम)','घरमूलीको कोठा, दराज'],['पश्चिम','भोजन वा पढ्ने कोठा'],['वायव्य (उत्तर-पश्चिम)','पाहुना कोठा, शौचालय'],['उत्तर','धन, तिजोरी'],['बीच (ब्रह्मस्थान)','खुला राख्ने'],['सुत्दा','टाउको दक्षिण वा पूर्व']])};
+views['राशि विवरण']=()=>rashiPage('राशि, रत्न र रंग',r=>{const L=[2,5,3,1,0,3,5,2,4,6,6,4][r];return dl([['स्वामी ग्रह',['सूर्य','चन्द्र','मंगल','बुध','बृहस्पति','शुक्र','शनि'][L]],['शुभ बार',WD[[0,1,2,3,4,5,6][L]]],['रंग',['सुनौलो','सेतो','रातो','हरियो','पहेँलो','चम्किलो सेतो','निलो'][L]],['रत्न',['माणिक','मोती','मुगा','पन्ना','पुष्पराज','हीरा','नीलम'][L]],['अंक',ne([1,2,9,5,3,6,8][L])],['स्वभाव',TR[r]]])+'<p class="m">रत्न लगाउनुअघि कुण्डली देखाउनुहोस्।</p>'});
+views['साढेसाती']=()=>rashiPage('शनिको साढेसाती',r=>'<p><b>'+({10:'अन्तिम चरण चलिरहेको छ।',11:'मध्य चरण चलिरहेको छ।',0:'पहिलो चरण चलिरहेको छ।',4:'साढेसाती छैन, अष्टम ढैया चलिरहेको छ।',8:'साढेसाती छैन, चौथो ढैया चलिरहेको छ।'}[r]||'अहिले साढेसाती वा ढैया छैन।')+'</b></p><p class="m">चन्द्र राशि अनुसार, शनि मीन राशिमा रहँदासम्म (सन् २०२७ को मध्यसम्म)।</p>');
+views['अंक ज्योतिष']=()=>{$('v').innerHTML='<h2>मूलांक र भाग्यांक</h2><input type="date" id="nd" aria-label="जन्म मिति (ई.सं.)"><div id="o"></div>';
+$('nd').onchange=e=>{if(!e.target.value)return;const red=n=>(n-1)%9+1,sum=t=>[...t].reduce((a,c)=>a+(+c||0),0),a=red(+e.target.value.slice(8)),b=red(sum(e.target.value));
+const M=['नेतृत्व','सहयोग','सिर्जना','परिश्रम','स्वतन्त्रता','जिम्मेवारी','चिन्तन','महत्त्वाकांक्षा','उदारता'];
+$('o').innerHTML=dl([['मूलांक',ne(a)+' — '+M[a-1]],['भाग्यांक',ne(b)+' — '+M[b-1]]])}};
+views['सपना फल']=()=>{$('v').innerHTML=card('लोक मान्यता अनुसार सपना फल',[['सर्प','धन वा पितृको संकेत'],['पानी (सफा)','सुख, शान्ति'],['आगो','लाभ वा क्रोध'],['गाई','शुभ, समृद्धि'],['हात्ती','मान-सम्मान'],['उडेको','उन्नति'],['दाँत झरेको','चिन्ता'],['मन्दिर','मनोकामना पूरा']])};
+const ND=window.NepaliDate&&(window.NepaliDate.default||window.NepaliDate);
+const num=(id,a,b,v,t)=>`<label>${t}<select id="${id}">${Array.from({length:b-a+1},(_,i)=>`<option value="${a+i}" ${a+i==v?'selected':''}>${ne(a+i)}</option>`).join('')}</select></label>`;
+const row=x=>'<div class="r">'+x+'</div>';
+const dateF=()=>row(num('y',2000,2083,2050,'साल (वि.सं.)')+`<label>महिना<select id="mo">${opts(MN)}</select></label>`+num('da',1,32,1,'गते'));
+const timeF=()=>row(num('hh',0,23,6,'घण्टा (२४)')+num('mm',0,59,0,'मिनेट'));
+function getAD(){const y=+$('y').value,m=+$('mo').value,d=+$('da').value;try{const x=new ND(y,m,d),c=x.getBS();if(c.month!=m||c.date!=d)return null;const j=x.toJsDate();return Date.UTC(j.getFullYear(),j.getMonth(),j.getDate())}catch(e){return null}}
+const toUTC=(u,h,m)=>u+(h*60+m)*6e4-(u<Date.UTC(1986,0,1)?330:345)*6e4;
+const BAD='मिति मिलेन वा रूपान्तरण लोड भएन। इन्टरनेट र गते जाँच्नुहोस्।';
+const form=(t,extra,fn)=>{$('v').innerHTML='<h2>'+t+'</h2>'+dateF()+extra+'<button id="go">हेर्नुहोस्</button><div id="o" aria-live="polite"></div>';$('go').onclick=()=>{const u=getAD();$('o').innerHTML=u==null?BAD:fn(u)}};
+const PL=[[.387099,.205636,252.25032,149472.67411,77.45780,.16048],[.723336,.006777,181.97910,58517.81539,131.60247,.00268],[1.000003,.016711,100.46457,35999.37245,102.93768,.32327],[1.523710,.093394,-4.55343,19140.30268,-23.94363,.44441],[5.202887,.048386,34.39644,3034.74613,14.72848,.21253],[9.536676,.053862,49.95424,1222.49362,92.59888,-.41897]];
+const atan=(y,x)=>Math.atan2(y,x)*180/Math.PI,cos=x=>Math.cos(x*Math.PI/180);
+function helio([a,e,L,dL,w,dw],T){const W=w+dw*T,M=mod(L+dL*T-W)*Math.PI/180;let E=M;for(let i=0;i<8;i++)E=M+e*Math.sin(E);const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E),r=Math.hypot(x,y),v=atan(y,x)+W;return[r*cos(v),r*sin(v)]}
+function grahas(ms){const k=sky(ms),S=mean(ms,4320000);
+const tr=(M,H,apo,mc,sc)=>{const sg=x=>{const a=H-x,r=circ(sc,a);return Math.atan2(r*sin(a),1+r*Math.cos(a*Math.PI/180))*180/Math.PI},p1=M+sg(M)/2,p2=p1+manda(p1,apo,mc)/2,p3=M+manda(p2,apo,mc);return mod(p3+sg(p3))};
+const ra=mod(180-mean(ms,232238));
+return[['सूर्य','सू',k.s],['चन्द्र','चं',k.m],['मंगल','मं',tr(mean(ms,2296832),S,130.03,[75,72],[235,232])],['बुध','बु',tr(S,mean(ms,17937060),220.45,[30,28],[133,132])],['बृहस्पति','गु',tr(mean(ms,364220),S,171.3,[33,32],[70,72])],['शुक्र','शु',tr(S,mean(ms,7022376),79.83,[12,11],[262,260])],['शनि','श',tr(mean(ms,146568),S,236.62,[49,48],[39,40])],['राहु','रा',ra],['केतु','के',mod(ra+180)]]}
+function lagna(ms,lat,lon){const d=ms/DAY+2440587.5-2451545,t=280.46061837+360.98564736629*d+lon,e=23.439,f=Math.tan(lat*Math.PI/180);return mod(atan(cos(t),-(sin(t)*cos(e)+f*sin(e)))-23.853-.013969*d/365.25)}
+const CITY=[['काठमाडौं',27.71,85.32],['पोखरा',28.21,83.99],['विराटनगर',26.45,87.27],['वीरगन्ज',27.01,84.88],['बुटवल',27.70,83.45],['नेपालगन्ज',28.05,81.62],['धनगढी',28.70,80.59]];
+views['जन्म कुण्डली']=()=>form('जन्म कुण्डली',timeF()+'<p>जन्म स्थान</p><select id="pl">'+opts(CITY.map(c=>c[0]))+'</select>',u=>{const ms=toUTC(u,+$('hh').value,+$('mm').value),c=CITY[+$('pl').value],l=lagna(ms,c[1],c[2]),lr=Math.floor(l/30),G=grahas(ms);
+const pos=v=>RS[Math.floor(v/30)]+' '+ne(Math.floor(v%30))+'°';
+DS={ms,n:G[1][2]/(40/3)};const all=[...G.map(g=>g[2])],V=n=>chart(varg(n,l),all.map(v=>varg(n,v)),'D'+n),dv=i=>sec(SYS[i].t,'<div id="ds'+i+'">'+dashas(1,i)+'</div>');
+return '<h2>लग्न कुण्डली</h2>'+V(1)+'<h2>नवमांश कुण्डली</h2>'+V(9)+'<p>भुक्त विकल्प</p><select id="bm"><option value="1">भुक्त कटाएको</option><option value="0">भुक्त नकटाएको</option></select>'+dv(0)+dv(1)+sec('षोडश वर्ग कुण्डली',VG.map(([n,t])=>sec(t+' (D'+ne(n)+')',V(n))).join(''))+sec('योग र दोष',analysis(u).yh)+sec('ग्रह स्थिति',dl([['जन्म मिति',bsd(ms)],['लग्न',pos(l)],['नक्षत्र',NK[Math.floor(G[1][2]/(40/3))]],...G.map(g=>[g[0],pos(g[2])+' · '+NK[Math.floor(g[2]/(40/3))]+' पाउ '+ne(Math.floor(g[2]%(40/3)/(10/3))+1)])]))+'<p class="m">निरयन, सूर्य सिद्धान्त, अनुमानित गणना। पण्डितको चिनासँग भिडाउनुहोस्।</p>'});
+views['जन्म राशि']=()=>form('जन्म राशि र नक्षत्र',timeF(),u=>{const k=sky(toUTC(u,+$('hh').value,+$('mm').value)),n=k.m/(40/3),r=Math.floor(k.m/30);return dl([['चन्द्र राशि',RS[r]],['नक्षत्र',NK[Math.floor(n)]],['पाउ',ne(Math.floor(n%1*4)+1)],['स्वभाव',TR[r]]])});
+views['अंक ज्योतिष']=()=>form('मूलांक र भाग्यांक (वि.सं.)','',()=>{const red=n=>(n-1)%9+1,sum=n=>[...String(n)].reduce((a,c)=>a+ +c,0),d=+$('da').value;return dl([['मूलांक',ne(red(d))],['भाग्यांक',ne(red(sum(d)+sum(+$('mo').value+1)+sum($('y').value)))]])});
+function sun(u){const k=sky(u+6*36e5),d=(u+6*36e5)/DAY+2440587.5-2451545,g=357.529+.98560028*d,l=280.459+.98564736*d+1.915*sin(g),e=23.439,dec=Math.asin(sin(e)*sin(l))*180/Math.PI,raa=atan(cos(e)*sin(l),cos(l)),eot=((mod(280.459+.98564736*d-raa+180))-180)/15,H=Math.acos((sin(-.833)-sin(CFG.lat)*sin(dec))/(cos(CFG.lat)*cos(dec)))*180/Math.PI/15,noon=u+(12-CFG.lon/15-eot)*36e5;return[noon-H*36e5,noon+H*36e5]}
+const clock=ms=>{const x=new Date(ms+345*6e4);const H=x.getUTCHours();return (CFG.h12?(H<12?'पूर्वाह्न ':'अपराह्न ')+ne(H%12||12):ne(H))+':'+ne(String(x.getUTCMinutes()).padStart(2,'0'))};
+const till=(t,f,step)=>{const i=Math.floor(f(sky(t))/step);let x=t;while(Math.floor(f(sky(x))/step)==i&&x<t+2*DAY)x+=6e5;return (x-t>DAY-36e5*6?'भोलि ':'')+clock(x)+' सम्म'};
+views['शुभ अशुभ']=()=>{const[r,st]=sun(today),w=new Date(today).getUTCDay(),p=(st-r)/8,sl=n=>clock(r+(n-1)*p)+' – '+clock(r+n*p),mid=(r+st)/2,h=(st-r)/30,k=sky(r);
+const C=['उद्वेग (अशुभ)','चर (सामान्य)','लाभ (शुभ)','अमृत (शुभ)','काल (अशुभ)','शुभ (शुभ)','रोग (अशुभ)'],c0=[0,3,6,2,5,1,4][w];
+$('v').innerHTML=card('आज, '+WD[w],[['सूर्योदय',clock(r)],['सूर्यास्त',clock(st)],['तिथि',panch(today).tithi+', '+till(r,x=>x.diff,12)],['नक्षत्र',NK[Math.floor(k.m/(40/3))]+', '+till(r,x=>x.m,40/3)]])+card('शुभ',[['अभिजित',w==3?'बुधबार मानिँदैन':clock(mid-h)+' – '+clock(mid+h)]])+card('अशुभ',[['राहु काल',sl([8,2,7,5,6,4,3][w])],['यमगण्ड',sl([5,4,3,2,1,7,6][w])],['गुलिक',sl([7,6,5,4,3,2,1][w])]])+card('दिनको चौघडिया',[0,1,2,3,4,5,6,7].map(i=>[sl(i+1),C[(c0+i)%7]]))+'<p class="m">छानिएको स्थानको लागि खगोलीय अनुमान; केही मिनेट फरक पर्न सक्छ।</p>'};
+views['घडी पला']=()=>{$('v').innerHTML='<h2>घडी–पला</h2><p class="m">१ घडी = २४ मिनेट, १ पला = २४ सेकेन्ड। आजको छानिएको स्थानको सूर्योदयबाट गनिन्छ।</p><h2>समयबाट घडी</h2>'+timeF()+'<div id="o1"></div><h2>घडीबाट समय</h2>'+row(num('gh',0,59,0,'घडी')+num('pa',0,59,0,'पला'))+'<div id="o2"></div>';
+const calc=()=>{const r=sun(today)[0],t=today+(+$('hh').value*60+ +$('mm').value-345)*6e4;let q=Math.round((t-r)/24000);q=(q+3600)%3600;const g=+$('gh').value*60+ +$('pa').value;
+$('o1').innerHTML='<b>'+ne(Math.floor(q/60))+' घडी '+ne(q%60)+' पला</b>';$('o2').innerHTML='<b>घडीको समय: '+clock(r+g*24000)+' बजे</b><br>अवधि: '+ne(Math.floor(g*24/3600))+' घण्टा '+ne(Math.floor(g*24%3600/60))+' मिनेट'};
+['hh','mm','gh','pa'].forEach(i=>$(i).onchange=calc);calc()};
+delete views['राहु काल'];
+const PN='सूर्य चन्द्र मंगल बुध बृहस्पति शुक्र शनि राहु केतु'.split(' ');
+let DS;
+const bsd=t=>{const x=new Date(t+345*6e4),y=x.getUTCFullYear(),m=x.getUTCMonth(),d=x.getUTCDate();
+if(y>1944&&y<2033)try{const b=ND.fromAD(new Date(y,m,d,12)).getBS();return ne(b.year)+' '+MN[b.month]+' '+ne(b.date)}catch(e){}
+const sg=v=>Math.floor(sky(v).s/30),mo=sg(t);let k=1;while(k<33&&sg(t-k*DAY)==mo)k++;return '≈'+ne(y+(m>3||(m==3&&mo==0)?57:56))+' '+MN[mo]+' '+ne(k)};
+const SYS=[{t:'विम्शोत्तरी महादशा',N:'केतु शुक्र सूर्य चन्द्र मंगल राहु बृहस्पति शनि बुध'.split(' '),Y:[7,20,6,10,7,18,16,19,17],T:120,c:9,f:n=>Math.floor(n)%9},
+{t:'योगिनी महादशा',N:'मंगला पिंगला धान्या भ्रामरी भद्रिका उल्का सिद्धा संकटा'.split(' '),Y:[1,2,3,4,5,6,7,8],T:36,c:24,f:n=>(Math.floor(n)+3)%8}];
+const LV=['महादशा','अन्तर्दशा','प्रत्यन्तरदशा','सूक्ष्मदशा','प्राणदशा'];
+function node(i,k,a,len,l,c){const S=SYS[i],end=a+len;if(c&&end<=DS.ms)return'';const now=Date.now(),on=now>=a&&now<end,
+h=`<b>${S.N[k]}</b> ${LV[l]}${on?' <span style="color:var(--red)">(चालु)</span>':''}<br><small>${bsd(c?Math.max(a,DS.ms):a)} देखि ${bsd(end)} सम्म</small>`,st='style="border-bottom:1px solid var(--line);padding:6px 0 6px '+(l?14:0)+'px"';
+return l==4?`<div ${st}>${h}</div>`:`<details ${st} data-x="${[i,k,a,len,l,c]}"><summary>${h}</summary></details>`}
+function dashas(c,i){const S=SYS[i],f=S.f(DS.n);let a=DS.ms-(DS.n%1)*S.Y[f]*365.258756*DAY,o='';for(let j=0;j<S.c;j++){const k=(f+j)%S.Y.length,len=S.Y[k]*365.258756*DAY;o+=node(i,k,a,len,0,c);a+=len}return o}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset||!d.dataset.x||d.children.length>1)return;const[i,k,a,len,l,c]=d.dataset.x.split(',').map(Number),S=SYS[i];let t=a,o='';for(let j=0;j<S.Y.length;j++){const q=(k+j)%S.Y.length,p=len*S.Y[q]/S.T;o+=node(i,q,t,p,l+1,c);t+=p}d.insertAdjacentHTML('beforeend',o)},true);
+document.addEventListener('change',e=>{if(e.target.id=='bm')[0,1].forEach(i=>$('ds'+i).innerHTML=dashas(+e.target.value,i))});
+const AB=['सू','चं','मं','बु','गु','शु','श','रा','के'];
+function chart(lr,R,t){const X=[[150,70],[75,35],[35,75],[75,150],[35,225],[75,265],[150,230],[225,265],[265,225],[225,150],[265,75],[225,35]];
+let h=`<svg viewBox="0 0 300 300" width="100%" role="img" aria-label="${t}" style="fill:currentColor;font-size:13px;text-anchor:middle"><path d="M2 2H298V298H2ZM2 2L298 298M298 2L2 298M150 2L298 150L150 298L2 150Z" fill="none" stroke="#f0b323" stroke-width="2"/>`;
+X.forEach(([x,y],i)=>{const r=(lr+i)%12,q=AB.filter((_,j)=>R[j]==r);h+=`<text x="${x}" y="${y-8}" opacity=".6">${ne(r+1)}</text><text x="${x}" y="${y+8}">${q.slice(0,3).join(' ')}</text><text x="${x}" y="${y+23}">${q.slice(3,6).join(' ')}</text><text x="${x}" y="${y+37}">${q.slice(6).join(' ')}</text>`});return h+'</svg>'}
+const sec=(t,b)=>`<details style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0"><summary><b>${t}</b></summary>${b}</details>`;
+function varg(n,v){const s=Math.floor(v/30),x=v%30,p=Math.floor(x*n/30),o=s%2==0,q=s%3;let r;
+if(n==1)r=s;else if(n==2)r=o==(x<15)?4:3;else if(n==3)r=s+4*p;else if(n==4)r=s+3*p;else if(n==7)r=s+(o?0:6)+p;else if(n==9)r=Math.floor(v*.3);else if(n==10)r=s+(o?0:8)+p;else if(n==12||n==60)r=s+p;else if(n==16||n==45)r=[0,4,8][q]+p;else if(n==20)r=[0,8,4][q]+p;else if(n==24)r=(o?4:3)+p;else if(n==27)r=(s%4)*3+p;else if(n==40)r=(o?0:6)+p;else r=(o?[[5,0],[10,10],[18,8],[25,2],[30,6]]:[[5,1],[12,5],[20,11],[25,9],[30,7]]).find(a=>x<a[0])[1];return r%12}
+const VG=[[1,'लग्न'],[2,'होरा'],[3,'द्रेष्काण'],[4,'चतुर्थांश'],[7,'सप्तमांश'],[9,'नवमांश'],[10,'दशमांश'],[12,'द्वादशांश'],[16,'षोडशांश'],[20,'विंशांश'],[24,'चतुर्विंशांश'],[27,'सप्तविंशांश'],[30,'त्रिंशांश'],[40,'खवेदांश'],[45,'अक्षवेदांश'],[60,'षष्ट्यंश']];
+const analysis=u=>{
+const ms=toUTC(u,+$('hh').value,+$('mm').value),c=CITY[+$('pl').value],L=lagna(ms,c[1],c[2]),G=grahas(ms).map(g=>g[2]),R=G.map(v=>Math.floor(v/30)),lr=Math.floor(L/30);
+const d9=v=>Math.floor(v/(10/3))%12,d10=v=>{const r=Math.floor(v/30);return(r+(r%2?8:0)+Math.floor(v%30/3))%12};
+const varga=(t,f,base)=>'<h2>'+t+'</h2>'+dl([['लग्न',RS[base]],...G.map((v,i)=>[PN[i],RS[f(v)]+' · भाव '+ne((f(v)-base+12)%12+1)])]);
+const sr=v=>Math.floor(v/30);
+const n=G[1]/(40/3);DS={ms,n};
+const H=(i,b)=>(R[i]-b+12)%12+1,K=h=>[1,4,7,10].includes(h),P=[2,3,4,5,6],at=h=>P.some(i=>H(i,R[1])==h),two=at(2),tw=at(12),side=G.slice(0,7).map(v=>mod(v-G[7])<180);
+const own={2:[0,7,9],3:[2,5],4:[8,11,3],5:[1,6,11],6:[9,10,6]},MP={2:'रुचक',3:'भद्र',4:'हंस',5:'मालव्य',6:'शश'};
+const yg=[['गजकेसरी','चन्द्रबाट केन्द्रमा बृहस्पति',K(H(4,R[1])),'बुद्धि, प्रतिष्ठा'],['बुधादित्य','सूर्य र बुध एउटै राशि',R[0]==R[3],'विद्या, वाकपटुता'],
+...P.map(i=>[MP[i]+' महापुरुष',PN[i]+' लग्नबाट केन्द्रमा, स्वराशि वा उच्च',K(H(i,lr))&&own[i].includes(R[i]),'विशेष सामर्थ्य र यश']),
+['सुनफा','चन्द्रबाट २ मा मात्र ग्रह (मंगल–शनि)',two&&!tw,'स्वआर्जित धन'],['अनफा','चन्द्रबाट १२ मा मात्र ग्रह',tw&&!two,'सम्मान, सुख'],['दुरुधरा','२ र १२ दुवैमा ग्रह',two&&tw,'साधन-सम्पन्नता'],['केमद्रुम','२ र १२ दुवै खाली (भंग नियम जाँचिएको छैन)',!two&&!tw,'संघर्ष, एक्लोपन'],
+['मंगल दोष','लग्नबाट १, ४, ७, ८, १२ मा मंगल (परिहार जाँचिएको छैन)',[1,4,7,8,12].includes(H(2,lr)),'वैवाहिक जीवनमा तनाव'],['कालसर्प','सातै ग्रह राहु–केतु अक्षको एकैतिर',side.every(x=>x==side[0]),'उतारचढाव'],['गुरु चाण्डाल','बृहस्पति र राहु एउटै राशि',R[4]==R[7],'निर्णयमा भ्रम'],['विष योग','शनि र चन्द्र एउटै राशि',R[6]==R[1],'मानसिक भार'],['ग्रहण योग','सूर्य वा चन्द्र, राहु वा केतुसँग एउटै राशि',[0,1].some(i=>R[i]==R[7]||R[i]==R[8]),'आत्मबल वा मनमा अस्थिरता']];
+return{yh:dl(yg.map(y=>[y[0],(y[2]?'<span style="color:var(--red)">छ</span> — परम्परागत फल: '+y[3]:'छैन')+'<br><small>नियम: '+y[1]+'</small>']))+'<p class="m">निरयन, सूर्य सिद्धान्त। ग्रह: सूर्य सिद्धान्त (बीज संस्कार बिना); लग्न आधुनिक सूत्रबाट। फल परम्परागत व्याख्या हो।</p>'};};
+views['गोचर']=()=>{$('v').innerHTML='<h2>ग्रह गोचर (विगत र भविष्य)</h2><input type="date" id="gd" min="1900-01-01" max="2050-12-31" aria-label="मिति (ई.सं.)"><p>तपाईंको राशि (पहिलो भाव)</p><select id="gr">'+opts(RS)+'</select><div id="o"></div>';
+$('gd').value=new Date(today).toISOString().slice(0,10);
+$('gd').onchange=()=>{const t=Date.parse($('gd').value)+225e5;if(!t)return;const b=grahas(t+DAY);$('o').innerHTML=chart(+$('gr').value||0,grahas(t).map(g=>Math.floor(g[2]/30)),'गोचर कुण्डली')+sec('ग्रह विवरण',dl(grahas(t).map((g,i)=>[g[0],RS[Math.floor(g[2]/30)]+' '+ne(Math.floor(g[2]%30))+'°'+(i>1&&i<7&&mod(b[i][2]-g[2])>180?' (वक्री)':'')])))+'<p class="m">दिउँसो १२:०० (नेपाल), सूर्य सिद्धान्त, अनुमानित गणना।</p>'};$('gr').onchange=$('gd').onchange;$('gd').onchange()};
+views['मन्त्र']=()=>{$('v').innerHTML='<h2>गायत्री मन्त्र</h2><p>ॐ भूर्भुवः स्वः। तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्॥</p><p>अर्थ: सृष्टिकर्ता सविता देवको श्रेष्ठ तेजको ध्यान गरौँ; उहाँले हाम्रो बुद्धिलाई प्रेरणा दिऊन्।</p><p class="m">ऋग्वेद ३.६२.१० (व्याहृति यजुर्वेद ३६.३ अनुसार)। ऋषि विश्वामित्र, छन्द गायत्री, देवता सविता।</p><h2>महामृत्युञ्जय मन्त्र</h2><p>ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥</p><p>अर्थ: सुगन्धित, पोषण बढाउने त्रिनेत्र शिवको पूजा गर्छौँ। पाकेको काँक्रो लहराबाट छुटेझैँ मृत्युबाट मुक्त होऊँ, अमृतत्वबाट होइन।</p><p class="m">ऋग्वेद ७.५९.१२। ऋषि वसिष्ठ, छन्द अनुष्टुप्, देवता रुद्र।</p>'};
+const KEY='jagannath-kundali',load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}},keep=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}},IDS=['y','mo','da','hh','mm','pl'];
+const kv=views['जन्म कुण्डली'];
+views['जन्म कुण्डली']=()=>{kv();$('v').insertAdjacentHTML('beforeend','<h2>कुण्डली सेभ</h2><div class="r"><input id="kn" placeholder="नाम" aria-label="नाम"><button id="ks">सेभ गर्नुहोस्</button></div><p id="km" aria-live="polite"></p><div id="kl"></div><p class="m">सेभ गरेको विवरण यही फोनको ब्राउजरमा मात्र रहन्छ।</p>');
+const list=()=>{$('kl').textContent='';load().forEach((k,i)=>{const d=document.createElement('div');d.className='r';const o=document.createElement('button'),x=document.createElement('button');o.textContent=k.n;o.style.flex=1;x.textContent='हटाउनुहोस्';
+o.onclick=()=>{IDS.forEach((id,j)=>$(id).value=k.v[j]);$('go').click()};x.onclick=()=>{if(x.dataset.ok){const a=load();a.splice(i,1);keep(a);list()}else{x.dataset.ok=1;x.textContent='पक्का हटाउने?'}};d.append(o,x);$('kl').append(d)})};
+$('ks').onclick=()=>{const n=$('kn').value.trim();if(!n){$('km').textContent='पहिले नाम लेख्नुहोस्।';return}$('km').textContent=keep([...load(),{n,v:IDS.map(id=>$(id).value)}])?'सेभ भयो।':'यो ब्राउजरमा सेभ गर्न मिलेन।';list()};list()};
+const ssBS=u=>{const t=u+(24*60-1-345)*6e4,sg=v=>Math.floor(sky(v).s/30),m=sg(t);let d=1;while(d<33&&sg(t-d*DAY)==m)d++;const x=new Date(u),a=x.getUTCMonth();return{year:x.getUTCFullYear()+(a>3||(a==3&&m==0)?57:56),month:m,date:d}};
+const toBS=u=>{const x=new Date(u),y=x.getUTCFullYear();if(y>1944&&y<2033)try{return{...ND.fromAD(new Date(y,x.getUTCMonth(),x.getUTCDate(),12)).getBS(),ok:1}}catch(e){}return ssBS(u)};
+views['मिति परिवर्तन']=()=>{$('v').innerHTML='<h2>ई.सं. बाट वि.सं.</h2><input type="date" id="ca" min="1800-01-01" max="2100-12-31" aria-label="ई.सं. मिति"><div id="c1"></div><h2>वि.सं. बाट ई.सं.</h2>'+row(num('by',1857,2156,1950,'साल')+`<label>महिना<select id="bmo">${opts(MN)}</select></label>`+num('bda',1,32,1,'गते'))+'<div id="c2"></div><p class="m">≈ भएको नतिजा सूर्य सिद्धान्तबाट निकालिएको अनुमान हो; १ दिन फरक पर्न सक्छ।</p>';
+$('ca').onchange=()=>{const u=Date.parse($('ca').value);if(isNaN(u))return;const b=toBS(u);$('c1').innerHTML='<h2>'+(b.ok?'':'≈ ')+ne(b.year)+' '+MN[b.month]+' '+ne(b.date)+', '+WD[new Date(u).getUTCDay()]+'</h2>'};
+const back=()=>{const y=+$('by').value,m=+$('bmo').value,d=+$('bda').value,g=Date.UTC(y-57,3,14)+Math.round(m*30.44+d-1)*DAY;let out='यो महिनामा यति गते भेटिएन।';
+for(let i=-5;i<=5;i++){const u=g+i*DAY,b=toBS(u);if(b.year==y&&b.month==m&&b.date==d){out='<h2>'+(b.ok?'':'≈ ')+ad(u)+', '+WD[new Date(u).getUTCDay()]+'</h2>';break}}$('c2').innerHTML=out};
+['by','bmo','bda'].forEach(i=>$(i).onchange=back);back()};
+const KK=[['षोडशोपचार पूजा','आवाहन, आसन, पाद्य, अर्घ्य, आचमन, स्नान, वस्त्र, यज्ञोपवीत, गन्ध, पुष्प, धूप, दीप, नैवेद्य, ताम्बूल, प्रदक्षिणा, क्षमा-विसर्जन'],
+['अग्निस्थापना','वेदी बनाउने, पञ्चभू संस्कार (परिसमूहन, उपलेपन, उल्लेखन, उद्धरण, अभ्युक्षण), अग्नि ल्याएर स्थापना, ब्रह्मा वरण, कुशकण्डिका, आघार-आज्यभाग आहुति, प्रधान होम, स्विष्टकृत्, पूर्णाहुति'],
+['कलश स्थापना','भूमि स्पर्श, धान्य राख्ने, कलश स्थापना, जल, पञ्चपल्लव, सुपारी-द्रव्य, पूर्णपात्र, वरुण आवाहन'],
+['सत्यनारायण पूजा','सङ्कल्प, गणेश र कलश पूजा, नवग्रह पूजा, विष्णु पूजा, कथा श्रवण, आरती, प्रसाद'],
+['रुद्राभिषेक','सङ्कल्प, गणेश पूजा, शिव ध्यान, जल र पञ्चामृत अभिषेक, रुद्री पाठ, बेलपत्र, आरती'],
+['श्राद्ध र तर्पण','पवित्री धारण, सङ्कल्प, विश्वेदेव पूजा, पितृ आवाहन, पिण्डदान, तर्पण, दक्षिणा, विसर्जन'],
+['नामकरण','पुण्याहवाचन, गणेश पूजा, होम, जन्म नक्षत्र अनुसार नाम, आशीर्वाद'],
+['अन्नप्राशन','सङ्कल्प, गणेश पूजा, देव पूजा, खीर खुवाउने, आशीर्वाद'],
+['व्रतबन्ध','पूर्वाङ्ग, चूडाकर्म, यज्ञोपवीत, गायत्री उपदेश, भिक्षा, समावर्तन'],
+['विवाह','वाग्दान, स्वयंवर, कन्यादान, पाणिग्रहण, लाजाहोम, सप्तपदी, सिन्दूरदान'],
+['गृहप्रवेश','साइत, कलश यात्रा, गणेश पूजा, वास्तु शान्ति, होम, प्रवेश']];
+views['कर्मकाण्ड']=()=>{$('v').innerHTML='<h2>कर्मकाण्ड विधिक्रम</h2>'+KK.map(k=>sec(k[0],'<ol>'+k[1].split(/, (?![^(]*\))/).map(x=>'<li>'+x+'</li>').join('')+'</ol>')).join('')+sec('अग्नि सूक्तको पहिलो मन्त्र','<p>अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्। होतारं रत्नधातमम्॥</p><p class="m">ऋग्वेद १.१.१</p>')+'<p class="m">यो सामान्य क्रम मात्र हो। शाखा, गृह्यसूत्र र कुलपरम्परा अनुसार फरक पर्छ; पुरोहित वा पद्धति पुस्तकसँग मिलाउनुहोस्।</p>'};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(CFG));return true}catch(e){return false}};
+const TH0=document.documentElement.getAttribute('data-theme');
+function apply(){const d=document.documentElement,t=CFG.th=='sys'?TH0:CFG.th;t?d.setAttribute('data-theme',t):d.removeAttribute('data-theme');CFG.co?d.style.setProperty('--head',CFG.co):d.style.removeProperty('--head');document.body.style.fontSize=CFG.fs+'px';document.body.style.fontFamily="'"+CFG.ff+"',sans-serif"}
+apply();
+const pick=(k,t,o)=>`<label>${t}<select data-c="${k}">${o.map(([v,n])=>`<option value="${v}" ${CFG[k]==v?'selected':''}>${n}</option>`).join('')}</select></label>`;
+const chk=(k,t)=>`<label><input type="checkbox" data-c="${k}" ${CFG[k]?'checked':''}> ${t}</label>`;
+const grp=(t,b)=>sec(t,'<div class="s">'+b+'</div>');
+const hash=t=>String([...t].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7));
+views['सेटिङ']=()=>{const P=CFG.pf;$('v').innerHTML='<h2>सेटिङ</h2>'+
+grp('🎨 थिम',pick('th','मोड',[['light','Light'],['dark','Dark'],['sys','System Default']])+pick('co','रंग',[['','सिन्दुरे (पहिलेको)'],['#1d4ed8','Blue'],['#146c43','Green'],['#c2560c','Saffron'],['#8a6500','Golden'],['#6b21a8','Purple']]))+
+grp('🌐 भाषा',pick('lg','भाषा',[['ne','नेपाली'],['hi','हिन्दी'],['en','English']])+'<p class="m">अहिले गृहपृष्ठका मुख्य नामहरू मात्र अनुवाद हुन्छन्।</p>')+
+grp('🔤 फन्ट',pick('fs','आकार',[[15,'सानो'],[17,'मध्यम'],[20,'ठूलो']])+pick('ff','नेपाली फन्ट',[['Mukta','मुक्ता'],['Noto Sans Devanagari','नोटो'],['Tiro Devanagari Hindi','तिरो'],['Kalam','कलम']]))+
+grp('📅 मिति र समय',pick('cal','पात्रो',[['bs','विक्रम संवत्'],['ad','इस्वी संवत्']])+pick('h12','समय',[[0,'२४ घण्टा'],[1,'१२ घण्टा']]))+
+grp('📍 स्थान',pick('pl','आफैँ छान्ने',CITY.map((c,i)=>[i,c[0]]))+'<button id="gps">स्वतः स्थान लिने</button><p id="lm" class="m">सूर्योदय गणनामा प्रयोग हुन्छ (नेपाल समय)।</p>')+
+grp('🔔 सूचना',chk('on','सूचना खोल्ने')+chk('np','दैनिक पञ्चाङ्ग')+chk('nf','आउने चाडपर्व')+chk('ns','विवाह साइत')+'<p class="m">एप खोल्दा गृहपृष्ठमा देखिन्छ। एप बन्द हुँदा सूचना आउँदैन।</p>')+
+grp('👤 मेरो प्रोफाइल',(P.img?`<img src="${P.img}" alt="प्रोफाइल फोटो" width="80" style="border-radius:50%">`:'')+'<label>फोटो<input type="file" id="ph" accept="image/*"></label><label>नाम<input id="pn"></label>'+dateF()+timeF()+'<label>जन्मस्थान<select id="pp">'+opts(CITY.map(c=>c[0]))+'</select></label><button id="ps">प्रोफाइल सेभ</button><p id="pm"></p>')+
+grp('🔒 गोपनीयता',`<label>४ अंकको PIN<input id="pin" type="password" inputmode="numeric" maxlength="4"></label><button id="pon">PIN लक लगाउने</button> <button id="poff">लक हटाउने</button><p id="km2" class="m">${CFG.pin?'लक चालु छ।':'लक बन्द छ।'} यो साधारण लक हो, बलियो सुरक्षा होइन।</p><button id="wipe">मेरो सबै सेभ डाटा मेटाउने</button><p class="m">खोजेका शब्द एपले सेभ गर्दैन।</p>`)+
+grp('ℹ️ एपबारे','<p><b>जगन्नाथ</b> — Design by Astro Hari Neupane। सूर्य सिद्धान्तमा आधारित।</p><p><a href="https://wa.me/9779761970162" target="_blank" rel="noopener">सम्पर्क: WhatsApp</a></p><p>गोपनीयता नीति: तपाईंको विवरण यही ब्राउजरमा रहन्छ; एपले आफ्नो सर्भरमा पठाउँदैन। मिति लाइब्रेरी र फन्ट बाहिरी सेवाबाट लोड हुन्छन्।</p><button id="sh">एप सेयर गर्ने</button><p id="sm"></p><p class="m">संस्करण १.०.०</p>');
+$('v').querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{const k=e.dataset.c;CFG[k]=e.type=='checkbox'?+e.checked:['fs','h12','pl'].includes(k)?+e.value:e.value;if(k=='pl'){CFG.lat=CITY[CFG.pl][1];CFG.lon=CITY[CFG.pl][2]}save();apply()});
+$('gps').onclick=()=>{const fail=()=>$('lm').textContent='स्थान लिन मिलेन। माथिबाट आफैँ छान्नुहोस्।';if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(g=>{CFG.lat=g.coords.latitude;CFG.lon=g.coords.longitude;save();$('lm').textContent='स्थान सेभ भयो।'},fail)};
+$('pn').value=P.n||'';if(P.v){IDS.forEach((id,i)=>{if(i<5)$(id).value=P.v[i]});$('pp').value=P.v[5]}
+$('ps').onclick=()=>{P.n=$('pn').value.trim();P.v=[...IDS.slice(0,5).map(i=>$(i).value),$('pp').value];$('pm').textContent=save()?'सेभ भयो।':'सेभ गर्न मिलेन।'};
+$('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);P.img=c.toDataURL('image/jpeg',.8);$('pm').textContent=save()?'फोटो सेभ भयो।':'सेभ गर्न मिलेन।'};im.src=r.result};r.readAsDataURL(f)};
+$('pon').onclick=()=>{const v=$('pin').value;if(!/^\d{4}$/.test(v)){$('km2').textContent='४ अंक लेख्नुहोस्।';return}CFG.pin=hash(v);$('km2').textContent=save()?'लक चालु भयो।':'सेभ गर्न मिलेन।'};
+$('poff').onclick=()=>{CFG.pin='';save();$('km2').textContent='लक बन्द भयो।'};
+$('wipe').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='पक्का? फेरि थिच्नुहोस्';return}try{localStorage.removeItem(SK);localStorage.removeItem(KEY)}catch(x){}CFG.pf={};CFG.pin='';b.textContent='मेटियो'};
+$('sh').onclick=()=>{const u='https://claude.ai/artifact/8r1tDgRHixyi5XvhuWiWyQ',no=()=>$('sm').textContent=u;navigator.share?navigator.share({title:'जगन्नाथ',url:u}).catch(no):no()}};
+const kv2=views['जन्म कुण्डली'];views['जन्म कुण्डली']=()=>{kv2();const v=CFG.pf.v;if(v)IDS.forEach((id,i)=>$(id).value=v[i])};
+const TR2={'जन्म कुण्डली':['जन्म कुंडली','Birth chart'],'मिति परिवर्तन':['तिथि परिवर्तन','Date converter'],'आज':['आज का पंचांग','Today’s Panchang'],'पात्रो':['कैलेंडर','Calendar'],'जन्म राशि':['जन्म राशि','Moon sign'],'नाम राशि':['नाम राशि','Sign by name'],'गुण मिलान':['गुण मिलान','Match making'],'विवाह साइत':['विवाह मुहूर्त','Wedding dates'],'वास्तु':['वास्तु','Vastu'],'राशि विवरण':['राशि विवरण','Sign details'],'साढेसाती':['साढ़ेसाती','Sade Sati'],'अंक ज्योतिष':['अंक ज्योतिष','Numerology'],'सपना फल':['स्वप्न फल','Dreams'],'शुभ अशुभ':['शुभ अशुभ','Good & bad times'],'घडी पला':['घटी पल','Ghadi Pala'],'गोचर':['गोचर','Transits'],'मन्त्र':['मंत्र','Mantras'],'कर्मकाण्ड':['कर्मकांड','Rituals'],'सेटिङ':['सेटिंग','Settings']};
+function extras(){const i={hi:0,en:1}[CFG.lg];document.querySelectorAll('#nv button[data-k]').forEach(b=>{const k=b.dataset.k;b.innerHTML='<span aria-hidden="true">'+IC[k]+'</span>'+(i==null?(k=='आज'?'आजको पञ्चाङ्ग':k):TR2[k][i])});
+let n=$('nt');if(n)n.remove();if(!CFG.on)return;const L=[];if(CFG.np)L.push('आज: '+panch(today).tithi+', '+panch(today).nak);
+const next=f=>{for(let u=today;u<today+365*DAY;u+=DAY){const b=bs(u);if(b&&f(b))return[u,b]}};
+if(CFG.nf){const x=next(b=>HOL[(b.m+1)+'-'+b.d]);if(x)L.push('पर्व: '+HOL[(x[1].m+1)+'-'+x[1].d]+', '+label(x[0]))}
+if(CFG.ns){const S={1:[7,8,22,23,24,25,30,31],3:[9,13,14,15,17,18,23],8:[9,10,16,17,19,24,25,26],10:[4,12,15,19,20,27],11:[3,4,11,12,15,16,17,18,20,25,26,30]},x=next(b=>(S[b.m+1]||[]).includes(b.d));if(x)L.push('विवाह साइत: '+label(x[0]))}
+n=document.createElement('div');n.id='nt';n.style.gridColumn='1/-1';n.innerHTML=(CFG.pf.n?'<b id="hi"></b><br>':'')+L.join('<br>');$('nv').prepend(n);if(CFG.pf.n)$('hi').textContent='नमस्ते, '+CFG.pf.n}
+const IC={'सेटिङ':'⚙️','मिति परिवर्तन':'🔄','कर्मकाण्ड':'🔥','दशा र योग':'🔱','गोचर':'🔭','मन्त्र':'🕉️','जन्म कुण्डली':'📜','शुभ अशुभ':'✅','घडी पला':'⏱️','आज':'🌞','पात्रो':'📅','जन्म राशि':'🌙','नाम राशि':'🔤','गुण मिलान':'💑','विवाह साइत':'💍','राहु काल':'⏳','वास्तु':'🏠','राशि विवरण':'💎','साढेसाती':'🪐','अंक ज्योतिष':'🔢','सपना फल':'💤'};
+const home=()=>{$('v').innerHTML='';$('nv').hidden=false;$('bk').hidden=true};
+['जन्म कुण्डली','मिति परिवर्तन',...Object.keys(views).filter(k=>k!='जन्म कुण्डली'&&k!='मिति परिवर्तन')].forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.innerHTML='<span aria-hidden="true">'+IC[k]+'</span>'+(k=='आज'?'आजको पञ्चाङ्ग':k);b.onclick=()=>{$('nv').hidden=true;$('bk').hidden=false;views[k]();scrollTo(0,0)};$('nv').append(b)});
+const wa=document.createElement('a');wa.href='https://wa.me/9779761970162';wa.target='_blank';wa.rel='noopener';wa.innerHTML='<b>ज्योतिषीलाई सम्पर्क गर्नुहोस्</b><br>ज्योतिषी हरि न्यौपाने<br>WhatsApp: ९८१७८';wa.innerHTML=wa.innerHTML.replace('९८१७८','+९७७ ९७६१९७०१६२');wa.style.cssText='grid-column:1/-1;background:#0f6b4f;color:#fff;text-align:center;padding:14px;border-radius:10px;text-decoration:none';$('nv').append(wa);
+$('bk').onclick=()=>{home();drawPc();extras()};extras();
+if(CFG.pin){const l=document.createElement('div');l.style.cssText='position:fixed;inset:0;z-index:19;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px';l.innerHTML='<b>PIN हाल्नुहोस्</b><input id="lk" type="password" inputmode="numeric" maxlength="4" aria-label="PIN">';document.body.append(l);$('lk').oninput=e=>{if(hash(e.target.value)==CFG.pin)l.remove()}}
+const q=document.createElement('input');q.placeholder='🔍 सेवा खोज्नुहोस्';q.style.gridColumn='1/-1';q.oninput=()=>$('nv').querySelectorAll('button').forEach(b=>b.style.display=b.textContent.includes(q.value.trim())?'':'none');$('nv').prepend(q);
+const pc=document.createElement('div');pc.style.gridColumn='1/-1';
+function drawPc(){const[r,st]=sun(today),w=new Date(today).getUTCDay(),k=sky(r),P=panch(today),b=bs(today),pt=(st-r)/8,sl=n=>clock(r+(n-1)*pt)+' – '+clock(r+n*pt),nk=Math.floor(k.m/(40/3));
+pc.innerHTML=dl([['मिति',label(today)],['वार',WD[w]],['तिथि',P.tithi],['नक्षत्र',NK[nk]]])+sec('आजको सबै पञ्चाङ्ग हेर्न यहाँ छुनुहोस्',dl([['पर्व',(b&&HOL[(b.m+1)+'-'+b.d])||'—'],['तिथि',P.tithi+', '+till(r,x=>x.diff,12)],['नक्षत्र',NK[nk]+' पाउ '+ne(Math.floor(k.m%(40/3)/(10/3))+1)+', '+till(r,x=>x.m,40/3)],['योग',P.yog+', '+till(r,x=>mod(x.m+x.s),40/3)],['करण',P.kar+', '+till(r,x=>x.diff,6)],['चन्द्र राशि',P.moon],['सूर्य राशि',P.sun],['सूर्योदय',clock(r)],['सूर्यास्त',clock(st)],['अभिजित',w==3?'बुधबार मानिँदैन':clock((r+st)/2-(st-r)/30)+' – '+clock((r+st)/2+(st-r)/30)],['राहु काल',sl([8,2,7,5,6,4,3][w])],['यमगण्ड',sl([5,4,3,2,1,7,6][w])],['गुलिक',sl([7,6,5,4,3,2,1][w])]])+'<p class="m">सूर्य सिद्धान्तमा आधारित; सूर्योदय छानिएको स्थानको आधुनिक गणना। आधिकारिक पञ्चाङ्गसँग फरक पर्न सक्छ।</p>')}
+drawPc();$('nv').prepend(pc);
+
+$('hd').textContent=label(today);$('hs').textContent=WD[new Date(today).getUTCDay()]+', '+panch(today).tithi;
+</script>
+<div id="sp" style="position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 35%,#2b3a8c,#0d1033);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center">
+<svg viewBox="0 0 220 250" width="240" role="img" aria-label="मुरली बजाउँदै श्रीकृष्ण">
+<circle cx="110" cy="95" r="82" fill="#f0b323" opacity=".25"/>
+<path d="M55 250Q60 160 110 150Q165 160 170 250Z" fill="#f0b323"/>
+<path d="M80 165Q110 215 142 165" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="1 9" stroke-linecap="round"/>
+<path d="M66 110Q55 40 110 45Q165 40 154 110Q158 140 138 148L82 148Q62 140 66 110Z" fill="#14142e"/>
+<ellipse cx="110" cy="103" rx="35" ry="42" fill="#5b93e0"/>
+<path d="M74 78Q110 48 146 78L140 58L125 66L110 40L95 66L80 58Z" fill="#ffd24a"/>
+<path d="M112 46Q112 4 148 6Q158 36 112 46" fill="#178f6a"/><ellipse cx="136" cy="19" rx="10" ry="12" fill="#1d4fb8"/><circle cx="137" cy="18" r="4" fill="#0d1033"/>
+<path d="M88 98q9 7 18 0M116 98q9 7 18 0" fill="none" stroke="#14142e" stroke-width="3" stroke-linecap="round"/>
+<path d="M110 77v14" stroke="#c0182b" stroke-width="5" stroke-linecap="round"/>
+<path d="M104 123q8 6 15-1" fill="none" stroke="#9c2040" stroke-width="4" stroke-linecap="round"/>
+<path d="M72 215Q65 150 126 137M160 215Q190 155 158 140" fill="none" stroke="#5b93e0" stroke-width="13" stroke-linecap="round"/>
+<path d="M96 125L204 146" stroke="#b5722c" stroke-width="10" stroke-linecap="round"/>
+<path d="M136 133h1M150 136h1M164 138h1M178 141h1" stroke="#3a1d06" stroke-width="4" stroke-linecap="round"/>
+<circle cx="132" cy="136" r="8" fill="#5b93e0"/><circle cx="168" cy="143" r="8" fill="#5b93e0"/>
+</svg>
+<b style="font-size:44px;line-height:1.3">जगन्नाथ</b>
+<span style="font-size:18px;color:#ffd24a">Design by Astro Hari Neupane</span>
+<span>सूर्य सिद्धान्तमा आधारित</span>
+</div>
+<script>
+(()=>{const sp=document.getElementById('sp'),AC=window.AudioContext||window.webkitAudioContext;const close=()=>setTimeout(()=>sp.remove(),4000);if(!AC){close();return}try{navigator.audioSession.type='playback'}catch(e){}
+const c=new AC();let busy=false;
+function play(){if(busy||c.state!=='running')return;busy=true;setTimeout(()=>busy=false,4000);close();const t=c.currentTime+.05,out=c.createGain(),dly=c.createDelay(),fb=c.createGain();out.gain.value=.22;dly.delayTime.value=.23;fb.gain.value=.3;out.connect(c.destination);out.connect(dly);dly.connect(fb);fb.connect(dly);fb.connect(c.destination);
+[[392,0,.5],[440,.4,.25],[523,.6,.6],[587,1.15,.25],[659,1.35,.55],[784,1.85,.35],[659,2.15,.25],[587,2.35,.3],[523,2.6,1.1]].forEach(([f,s,d])=>[[1,1],[2,.12],[3,.04]].forEach(([h,v])=>{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),a=t+s;o.frequency.setValueAtTime(f*h*.97,a);o.frequency.exponentialRampToValueAtTime(f*h,a+.09);l.frequency.value=5;lg.gain.value=f*h*.008;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.1);g.gain.setTargetAtTime(0,a+d,.09);o.connect(g);g.connect(out);o.start(a);l.start(a);o.stop(a+d+.5);l.stop(a+d+.5)}))}
+const start=()=>c.resume().then(play);start();
+const hint=document.createElement('span');hint.textContent='🔊 आवाजका लागि स्क्रिन छुनुहोस्';setTimeout(()=>{if(c.state!=='running')sp.append(hint);else play()},600);
+sp.addEventListener('click',()=>{hint.remove();start();close()});
+})();
+</script></body></html>
